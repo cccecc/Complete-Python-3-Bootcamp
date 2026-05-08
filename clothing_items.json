@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "name": "Lumi Denim Short",
+      "brand": "Aje",
+      "category": "裤子",
+      "price": 146.25,
+      "currency": "AUD",
+      "colorName": "Sea Spray Wash",
+      "color": "#A8B6C4",
+      "seasons": ["春", "夏"],
+      "occasions": ["日常"],
+      "purchaseDate": "",
+      "shop": ""
+    },
+    {
+      "name": "Elaria Long Sleeve Mesh Top",
+      "brand": "Aje",
+      "category": "内搭",
+      "price": 149.25,
+      "currency": "AUD",
+      "colorName": "Chocolate",
+      "color": "#3D2418",
+      "seasons": ["春", "秋"],
+      "occasions": ["日常"],
+      "purchaseDate": "",
+      "shop": ""
+    },
+    {
+      "name": "Split Hem Fashion Legging",
+      "brand": "Aje",
+      "category": "裤子",
+      "price": 44.25,
+      "currency": "AUD",
+      "colorName": "Black",
+      "color": "#000000",
+      "seasons": ["春", "秋", "冬"],
+      "occasions": ["日常", "运动", "居家"],
+      "purchaseDate": "",
+      "shop": ""
+    },
+    {
+      "name": "Kenna Knit Cardigan",
+      "brand": "Aje Studio",
+      "category": "开衫",
+      "price": 134.25,
+      "currency": "AUD",
+      "colorName": "Ivory",
+      "color": "#F5EFE0",
+      "seasons": ["春", "秋", "冬"],
+      "occasions": ["日常", "通勤"],
+      "purchaseDate": "",
+      "shop": ""
+    }
+  ],
+  "skipped": [],
+  "note": "识别了 4 件 Aje 品牌服装（牛仔短裤、长袖网纱内搭、开衩腿型打底裤、针织开衫），订单总额 AUD $474.00；无需跳过的非服装商品。"
+}
