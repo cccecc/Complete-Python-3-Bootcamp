@@ -1,0 +1,29 @@
+{
+  "name": "dance-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion project for editing dance videos",
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "render": "remotion render DanceVertical out/dance-vertical.mp4",
+    "render:wide": "remotion render DanceWide out/dance-wide.mp4",
+    "still": "remotion still DanceVertical out/cover.png --frame=30",
+    "probe": "node scripts/probe.mjs",
+    "typecheck": "tsc --noEmit",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.506",
+    "@remotion/media-utils": "4.0.506",
+    "@remotion/transitions": "4.0.506",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "remotion": "4.0.506"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "typescript": "5.9.3"
+  }
+}

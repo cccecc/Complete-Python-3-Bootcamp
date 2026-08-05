@@ -1,0 +1,9 @@
+node_modules/
+out/
+.remotion/
+*.log
+
+# 你的原始素材不进 git（视频文件太大）。
+public/*
+!public/.gitkeep
+!public/README.md
