@@ -10,3 +10,6 @@ public/*
 
 # thumbs 是生成物；想用 git 分享缩略图的话 git add -f
 thumbs/
+
+# prep 的产物；要发给别人的话直接压缩 brief/ 目录，不用进 git
+brief/

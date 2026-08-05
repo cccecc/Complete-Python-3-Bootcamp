@@ -12,7 +12,9 @@
     "probe": "node scripts/probe.mjs",
     "typecheck": "tsc --noEmit",
     "upgrade": "remotion upgrade",
-    "thumbs": "node scripts/thumbs.mjs"
+    "thumbs": "node scripts/thumbs.mjs",
+    "prep": "node scripts/prep.mjs",
+    "beats": "python3 scripts/beats.py"
   },
   "dependencies": {
     "@remotion/cli": "4.0.506",
