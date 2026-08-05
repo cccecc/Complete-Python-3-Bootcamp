@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   AbsoluteFill,
   interpolate,
@@ -20,6 +20,9 @@ export const Clip: React.FC<{
 }> = ({ clip, trimBefore, trimAfter, durationInFrames, index }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  // 文件名写错 / 文件没放进 public 的时候，给一句能看懂的提示，
+  // 而不是让整个预览挂掉。
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   // Ken Burns 缓慢推镜。没配 zoom 就保持不动。
   const scale = clip.zoom
@@ -33,11 +36,19 @@ export const Clip: React.FC<{
     <LabelChip text={clip.label} durationInFrames={durationInFrames} fps={fps} />
   ) : null;
 
-  if (!clip.src) {
+  if (!clip.src || loadError) {
     return (
       <AbsoluteFill>
         <AbsoluteFill style={{ transform: `scale(${scale})` }}>
-          <Placeholder seed={index} />
+          <Placeholder
+            seed={index}
+            label={loadError ? `读不到 ${clip.src}` : undefined}
+            hint={
+              loadError
+                ? "确认文件已放进 public/，且 edit.ts 里的文件名完全一致（含大小写和扩展名）"
+                : undefined
+            }
+          />
         </AbsoluteFill>
         {label}
       </AbsoluteFill>
@@ -55,6 +66,7 @@ export const Clip: React.FC<{
           muted={clip.mute ?? false}
           // 手机拍的 HDR 素材不做色调映射的话，导出后会发灰。
           toneMapped
+          onError={(err) => setLoadError(err.message)}
           style={{
             width: "100%",
             height: "100%",

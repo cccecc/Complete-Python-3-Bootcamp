@@ -6,15 +6,16 @@
   "scripts": {
     "dev": "remotion studio",
     "studio": "remotion studio",
-    "render": "remotion render DanceVertical out/dance-vertical.mp4",
-    "render:wide": "remotion render DanceWide out/dance-wide.mp4",
+    "render": "remotion render DanceVertical out/dance-vertical.mp4 && node scripts/fix-sync.mjs out/dance-vertical.mp4",
+    "render:wide": "remotion render DanceWide out/dance-wide.mp4 && node scripts/fix-sync.mjs out/dance-wide.mp4",
     "still": "remotion still DanceVertical out/cover.png --frame=30",
     "probe": "node scripts/probe.mjs",
     "typecheck": "tsc --noEmit",
     "upgrade": "remotion upgrade",
     "thumbs": "node scripts/thumbs.mjs",
     "prep": "node scripts/prep.mjs",
-    "beats": "python3 scripts/beats.py"
+    "beats": "python3 scripts/beats.py",
+    "fix-sync": "node scripts/fix-sync.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.506",

@@ -87,63 +87,57 @@ export const beatsFromBpm = (
   return out;
 };
 
+export type TitleSpec = {
+  text: string;
+  subtitle: string;
+  durationInSeconds: number;
+  /**
+   * card    —— 单独一张黑底卡，占成片时长
+   * overlay —— 字压在画面上，不占时长
+   *
+   * 30 秒以内的短视频建议用 overlay：不浪费开头两秒，
+   * 而且音乐能从第一帧就响（音乐混在视频里的时候尤其重要）。
+   */
+  mode: "card" | "overlay";
+};
+
 export const EDIT = {
-  /** 片头卡，不想要就设成 null */
+  /** 片头，不想要就设成 null */
   title: {
-    text: "DANCE",
-    subtitle: "2026 / 练习记录",
-    durationInSeconds: 2,
-  } as { text: string; subtitle: string; durationInSeconds: number } | null,
+    text: "甲乙丙丁",
+    subtitle: "",
+    durationInSeconds: 2.5,
+    mode: "overlay",
+  } as TitleSpec | null,
 
   /** 片尾卡，不想要就设成 null */
-  end: {
-    text: "谢谢观看",
-    subtitle: "@your_handle",
-    durationInSeconds: 2.5,
-  } as { text: string; subtitle: string; durationInSeconds: number } | null,
+  end: null as { text: string; subtitle: string; durationInSeconds: number } | null,
 
   /**
    * 核心：片段列表。按顺序播放。
-   * 现在全是 src: null 的占位片段，所以装完依赖就能直接预览。
-   * 把 null 换成你的文件名，比如 "dance-raw.mp4"，再改 from/to 即可。
+   *
+   * ⚠️ 你的音乐是混在视频里的，所以【每一刀都会让音乐跳一下】，
+   *    变速也会把音乐一起拉长/压短。所以这里只放一条连续片段，
+   *    靠 from/to 裁掉头尾的废镜头就行，效果交给下面的叠加层去做。
+   *
+   *    真要多机位拼接的话：给每个片段加 mute: true，
+   *    再把原声单独导出成 mp3 放进 music，音乐才会连贯。
    */
   clips: [
     {
-      src: null,
+      src: "甲乙丙丁.MP4",
+      // 跑 npm run prep 看缩略图，把这两个数换成真正开始跳/跳完的时间
       from: 0,
-      to: 3,
+      to: 30,
       transition: "none",
-      label: "Intro",
-      zoom: 1.1,
-    },
-    {
-      src: null,
-      from: 3,
-      to: 7,
-      transition: "flash",
-      transitionDuration: 0.25,
-      label: "Verse",
-    },
-    {
-      src: null,
-      from: 7,
-      to: 9,
-      speed: 0.5,
-      transition: "fade",
-      transitionDuration: 0.5,
-      label: "慢放 0.5x",
-    },
-    {
-      src: null,
-      from: 9,
-      to: 13,
-      transition: "slide",
-      label: "Chorus",
-      zoom: 1.08,
+      zoom: 1.06, // 极缓慢推镜，静态机位会显得没那么呆
     },
   ] as ClipSpec[],
 
-  /** 背景音乐，不要就设成 null。放在 public/ 里 */
+  /**
+   * 单独的背景音乐。音乐已经混在视频里的话保持 null。
+   * 放在 public/ 里。
+   */
   music: null as {
     src: string;
     /** 从音乐的第几秒开始取 */
@@ -154,18 +148,15 @@ export const EDIT = {
     fadeOutSeconds: number;
   } | null,
 
-  /** 字幕 / 歌词，时间按成片时间轴 */
-  subtitles: [
-    { text: "先热个身", start: 0.4, end: 2.2 },
-    { text: "这里是主歌", start: 3.2, end: 5.4 },
-  ] as SubtitleSpec[],
+  /** 字幕 / 歌词，时间按成片时间轴。不需要就留空数组 */
+  subtitles: [] as SubtitleSpec[],
 
   /**
    * 踩点闪光的时间点（秒，成片时间轴）。
-   * 手写也行，或者用 beatsFromBpm(128, 0.5, 32) 自动生成。
+   * 跑 npm run beats -- public/甲乙丙丁.MP4，把它打印的那行贴过来替换掉。
    */
-  beats: beatsFromBpm(128, 0.5, 40, 2),
+  beats: beatsFromBpm(124.0, 0.303, 31, 2),
 
-  /** 顶部进度条，短视频里挺好用 */
-  showProgressBar: true,
+  /** 顶部进度条。微信视频号/小红书这类竖屏短视频建议关掉，画面更干净 */
+  showProgressBar: false,
 };

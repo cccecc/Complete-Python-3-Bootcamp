@@ -29,7 +29,8 @@ const secondsToFrames = (seconds: number, fps: number) =>
 export const resolveTimeline = (fps: number = VIDEO.fps): ResolvedScene[] => {
   const raw: Omit<ResolvedScene, "startFrame">[] = [];
 
-  if (EDIT.title) {
+  // overlay 模式的片头是压在画面上的叠加层，不占时间轴，所以这里不建场景。
+  if (EDIT.title && EDIT.title.mode === "card") {
     raw.push({
       id: "title",
       kind: "title",

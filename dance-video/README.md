@@ -66,6 +66,38 @@ npm run render:wide   # 横屏 16:9 → out/dance-wide.mp4
 npm run still         # 导出一张封面图
 ```
 
+渲染完会自动跑一遍 `scripts/fix-sync.mjs`，修掉音频比画面晚 42.7ms 的问题（原因见文末）。
+
+## 4. 卡点
+
+音乐混在视频里也没关系，直接对着视频文件跑：
+
+```bash
+npm run beats -- public/我的舞蹈.mp4
+```
+
+它会打印估算出来的 BPM 和第一个重拍的位置，以及一行可以直接贴进 `edit.ts` 的配置：
+
+```
+  BPM          124.0
+  第一个重拍    0.303 秒
+  匹配强度      0.605
+
+  beats: beatsFromBpm(124.0, 0.303, 31, 2),
+```
+
+「匹配强度」低于 0.05 说明这首歌节奏不够规整，估出来的值要人工核对一下。如果 BPM 明显快了或慢了一倍，用 `--min-bpm` / `--max-bpm` 把范围掐一下再跑。
+
+## 5. 让别人隔着网络帮你剪
+
+原片太大发不出去的时候：
+
+```bash
+npm run prep -- 我的舞蹈.mp4
+```
+
+生成的 `brief/` 目录里是缩略图 + 单声道音频 + 参数报告，通常几 MB，跟原片多大没关系。把 `brief/` 压缩发出去就行，原片不用动。
+
 ---
 
 ## 配置项速查
@@ -142,6 +174,25 @@ music: {
 
 `title`、`end` 设成 `null` 就是不要。配色在 `THEME` 里改，`accent` 是主色，`accent2` 是辅色。
 
+片头有两种模式：
+
+| `mode` | 效果 | 什么时候用 |
+|---|---|---|
+| `overlay` | 字压在画面上，**不占成片时长** | 30 秒以内的短视频。开头不浪费，音乐从第一帧就响 |
+| `card` | 单独一张黑底卡 | 长一点的片子，需要一个正式的开场 |
+
+---
+
+## ⚠️ 音乐已经混在视频里的话
+
+这种情况下**每一刀都会让音乐跳一下**，变速还会把音乐一起拉长或压短。所以：
+
+- **推荐**：只放一条连续片段，用 `from` / `to` 裁掉头尾，效果全部交给叠加层（片头字、踩点闪光、字幕）去做。音乐完整不断。
+- **真要多段拼接**：给每个片段加 `mute: true`，另外把原声导出成 mp3 放进 `music`，这样音乐才会连贯：
+  ```bash
+  npx remotion ffmpeg -i public/我的舞蹈.mp4 -vn -c:a libmp3lame -b:a 192k public/bgm.mp3
+  ```
+
 ---
 
 ## 目录结构
@@ -182,4 +233,17 @@ dance-video/
 
 ```bash
 REMOTION_BROWSER_EXECUTABLE=/path/to/chromium npm run render
+```
+
+**音画同步。** Remotion 用默认的 aac 导出时，成片音轨会比画面晚 42.7ms（30fps 下 1.28 帧）——
+这是 AAC 编码器 2048 采样的前导延迟没被补偿掉，48kHz 下正好是这个数。
+实测换成 `--audio-codec=pcm-16` 或 `mp3` 都是 0 延迟，确认了原因。
+
+跳舞视频差一帧多就是「没踩上」，所以 `npm run render` 里串了一步 `scripts/fix-sync.mjs`，
+把音轨开头这 2048 个采样裁掉再封装（视频流原样复制，画质无损）。修完实测偏移为 0。
+
+如果你自己直接调 `npx remotion render`，记得手动补一下：
+
+```bash
+npm run fix-sync -- out/你的文件.mp4
 ```

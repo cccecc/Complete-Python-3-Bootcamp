@@ -1,11 +1,11 @@
 import React from "react";
-import { AbsoluteFill, Audio, staticFile, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig } from "remotion";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { EDIT, THEME } from "../config/edit";
 import { resolveTimeline } from "../lib/timeline";
 import { presentationFor } from "../lib/transitions";
 import { Clip } from "../components/Clip";
-import { EndCard, TitleCard } from "../components/Cards";
+import { EndCard, TitleCard, TitleOverlay } from "../components/Cards";
 import { BeatPulse, ProgressBar, Subtitles } from "../components/Overlays";
 
 export const DanceVideo: React.FC = () => {
@@ -87,6 +87,18 @@ export const DanceVideo: React.FC = () => {
             return EDIT.music!.volume * Math.max(0, Math.min(up, down));
           }}
         />
+      ) : null}
+
+      {EDIT.title && EDIT.title.mode === "overlay" ? (
+        <Sequence
+          durationInFrames={Math.round(EDIT.title.durationInSeconds * fps)}
+          name="片头字"
+        >
+          <TitleOverlay
+            text={EDIT.title.text}
+            subtitle={EDIT.title.subtitle}
+          />
+        </Sequence>
       ) : null}
 
       <BeatPulse beats={EDIT.beats} />

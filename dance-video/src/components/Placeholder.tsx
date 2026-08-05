@@ -7,10 +7,11 @@ import { THEME } from "../config/edit";
  * 目的是让工程「装完就能跑」，同时验证动画/转场都正常。
  * 你把 clip.src 换成真实文件名后，它就不再出现了。
  */
-export const Placeholder: React.FC<{ label?: string; seed?: number }> = ({
-  label,
-  seed = 0,
-}) => {
+export const Placeholder: React.FC<{
+  label?: string;
+  hint?: string;
+  seed?: number;
+}> = ({ label, hint, seed = 0 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
 
@@ -76,7 +77,7 @@ export const Placeholder: React.FC<{ label?: string; seed?: number }> = ({
           {label ?? "占位素材"}
         </div>
         <div style={{ fontSize: 22, opacity: 0.55, marginTop: 10 }}>
-          在 src/config/edit.ts 里把 src: null 换成你的文件名
+          {hint ?? "在 src/config/edit.ts 里把 src: null 换成你的文件名"}
         </div>
       </div>
     </AbsoluteFill>
