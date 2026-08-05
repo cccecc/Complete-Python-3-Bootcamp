@@ -11,7 +11,8 @@
     "still": "remotion still DanceVertical out/cover.png --frame=30",
     "probe": "node scripts/probe.mjs",
     "typecheck": "tsc --noEmit",
-    "upgrade": "remotion upgrade"
+    "upgrade": "remotion upgrade",
+    "thumbs": "node scripts/thumbs.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.506",

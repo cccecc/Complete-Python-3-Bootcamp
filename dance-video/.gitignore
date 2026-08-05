@@ -7,3 +7,6 @@ out/
 public/*
 !public/.gitkeep
 !public/README.md
+
+# thumbs 是生成物；想用 git 分享缩略图的话 git add -f
+thumbs/
